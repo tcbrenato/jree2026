@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JREE 2026 - Badge Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #f1c40f; --dark: #1a1a1a; --card: #222222; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--dark); 
+            color: white; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+        }
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--card);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid rgba(241, 196, 15, 0.2);
+        }
+        .header img { width: 100px; margin-bottom: 20px; }
+        h1 { color: var(--gold); margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; }
+        p { color: #888; font-size: 0.9rem; margin-top: 10px; margin-bottom: 30px; }
+        
+        .upload-box {
+            background: rgba(255,255,255,0.03);
+            border: 2px dashed var(--gold);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .upload-box:hover { background: rgba(241, 196, 15, 0.05); transform: translateY(-3px); }
+        .upload-box img { width: 50px; margin-bottom: 10px; }
+        .upload-box span { display: block; color: #bbb; font-size: 0.85rem; }
+
+        .btn-generate {
+            background: var(--gold);
+            color: black;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-generate:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(241, 196, 15, 0.4); }
+        
+        input[type="file"] { display: none; }
+        
+        #result { display: none; margin-top: 30px; border-top: 1px solid #333; padding-top: 25px; }
+        #result img { width: 100%; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .btn-download { background: #27ae60; color: white; text-decoration: none; display: block; padding: 15px; border-radius: 50px; font-weight: 600; }
+        
+        .loader { display: none; margin: 20px 0; border: 3px solid #333; border-top: 3px solid var(--gold); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #loading-zone { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img src="https://cdn-icons-png.flaticon.com/512/1040/1040241.png" alt="Icon">
+        <h1>JREE 2026</h1>
+        <p>Génère ton visuel personnalisé en un clic</p>
+    </div>
+
+    <form id="form">
+        <label class="upload-box" for="file">
+            <img src="https://cdn-icons-png.flaticon.com/512/338/338030.png" alt="Cloud">
+            <span id="filename">Clique pour choisir ta photo</span>
+            <input type="file" id="file" name="photo" accept="image/*" required>
+        </label>
+        
+        <button type="submit" class="btn-generate" id="btn-text">GÉNÉRER MON BADGE</button>
+        <div id="loading-zone"><div class="loader"></div></div>
+    </form>
+
+    <div id="result">
+        <img id="preview" src="">
+        <a id="download" download="mon-badge-jree.png" class="btn-download">TÉLÉCHARGER LE BADGE</a>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('form');
+    const file = document.getElementById('file');
+    const filename = document.getElementById('filename');
+    const result = document.getElementById('result');
+    const preview = document.getElementById('preview');
+    const download = document.getElementById('download');
+    const btnText = document.getElementById('btn-text');
+    const loadingZone = document.getElementById('loading-zone');
+
+    file.onchange = () => { if(file.files[0]) filename.innerText = file.files[0].name; };
+
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        btnText.style.display = 'none';
+        loadingZone.style.display = 'block';
+        
+        const data = new FormData(form);
+        const res = await fetch('/generate', { method: 'POST', body: data });
+        
+        if(res.ok) {
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            preview.src = url;
+            download.href = url;
+            result.style.display = 'block';
+            btnText.style.display = 'block';
+            loadingZone.style.display = 'none';
+        }
+    };
+</script>
+
+</body>
+</html>
