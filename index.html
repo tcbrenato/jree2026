@@ -26,6 +26,7 @@
             box-shadow: 0 15px 35px rgba(0,0,0,0.5);
             text-align: center;
             border: 1px solid rgba(241, 196, 15, 0.2);
+            position: relative;
         }
         .header img { width: 100px; margin-bottom: 20px; }
         h1 { color: var(--gold); margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; }
@@ -64,11 +65,20 @@
         
         #result { display: none; margin-top: 30px; border-top: 1px solid #333; padding-top: 25px; }
         #result img { width: 100%; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .btn-download { background: #27ae60; color: white; text-decoration: none; display: block; padding: 15px; border-radius: 50px; font-weight: 600; }
+        .btn-download { background: #27ae60; color: white; text-decoration: none; display: block; padding: 15px; border-radius: 50px; font-weight: 600; text-align: center; }
         
         .loader { display: none; margin: 20px 0; border: 3px solid #333; border-top: 3px solid var(--gold); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; display: inline-block; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         #loading-zone { display: none; }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 15px;
+        }
+        footer strong { color: var(--gold); }
     </style>
 </head>
 <body>
@@ -95,6 +105,10 @@
         <img id="preview" src="">
         <a id="download" download="mon-badge-jree.png" class="btn-download">TÉLÉCHARGER LE BADGE</a>
     </div>
+
+    <footer>
+        Plateforme conçue par <strong>Rénato TCHOBO</strong>
+    </footer>
 </div>
 
 <script>
